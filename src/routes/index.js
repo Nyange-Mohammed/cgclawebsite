@@ -3,6 +3,11 @@ import Dashboard  from "../pages/dashboard";
 
 // import PrivateRoute from "./privateRoute";
 import Layout from "../layout";
+import { DetailEvent } from "../components/events/detail-event";
+import { Miongozo } from "../components/miongozo";
+import { FAQs } from "../pages/faqs";
+import { Picture, Video, Speech,} from "../pages/media";
+
 // import { FirstLogin, LockScreen, Login, OTP, Reset, User } from "../pages/auth";
 // import News from "../pages/news";
 // import Category from "../pages/category";
@@ -35,88 +40,18 @@ export default function Routers() {
             
             }
           />
-          {/* <Route
-            exact
-            path="/user"
-            element={
-              <PrivateRoute>
-                <User />
-              </PrivateRoute>
-            }
-          />
            <Route
             exact
-            path="/news"
+            path="/detail-event/:id"
             element={
-              <PrivateRoute>
-                <News />
-              </PrivateRoute>
+                <DetailEvent />
             }
           />
-          <Route
-            exact
-            path="/sliders"
-            element={
-              <PrivateRoute>
-                <Sliders />
-              </PrivateRoute>
-            }
-          />
-          <Route
-            exact
-            path="/categorys"
-            element={
-              <PrivateRoute>
-                <Category />
-              </PrivateRoute>
-            }
-          />
-          <Route
-            exact
-            path="/announcements"
-            element={
-              <PrivateRoute>
-                <Announcement /> 
-              </PrivateRoute>
-            }
-          />
-          <Route
-            exact
-            path="/forms"
-            element={
-              <PrivateRoute>
-                <Forms /> 
-              </PrivateRoute>
-            }
-          />
-          <Route
-            exact
-            path="/publications"
-            element={
-              <PrivateRoute>
-                <Publications /> 
-              </PrivateRoute>
-            }
-          />
-          <Route
-            exact
-            path="/cheif"
-            element={
-              <PrivateRoute>
-                <Chiefs /> 
-              </PrivateRoute>
-            }
-          />
-          <Route
-            exact
-            path="/guidelines"
-            element={
-              <PrivateRoute>
-                <Guidelines /> 
-              </PrivateRoute>
-            }
-          /> */}
-        
+          <Route path="/faqs" element={<FAQs />} />
+          <Route path="/guidelines" element={<Miongozo />} />
+          <Route path="/media-center/picture" element={<Picture />} />
+          <Route path="/media-center/video" element={<Video />} />
+          <Route path="/media-center/speech" element={<Speech />} />
         </Route>
       </Routes>
     </>

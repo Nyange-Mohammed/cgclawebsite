@@ -2,26 +2,7 @@ export const initDashboardPlugins = () => {
     const $ = window.$;
     if (!$) return () => {};
 
-    // Initialize Home Slider Carousel
     if ($.fn && $.fn.owlCarousel) {
-        $('.home-slider').owlCarousel({
-            loop: true,
-            autoplay: true,
-            margin: 0,
-            animateOut: 'fadeOut',
-            animateIn: 'fadeIn',
-            nav: true,
-            dots: true,
-            autoplayHoverPause: false,
-            items: 1,
-            navText: ["<span class='fa fa-chevron-left'></span>", "<span class='fa fa-chevron-right'></span>"],
-            responsive: {
-                0: { items: 1 },
-                600: { items: 1 },
-                1000: { items: 1 }
-            }
-        });
-
         $('.carousel-testimony').owlCarousel({
             center: true,
             loop: false,

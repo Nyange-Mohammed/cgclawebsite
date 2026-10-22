@@ -6,9 +6,11 @@ import { Navbar } from "./navbar";
 export default function MasterLayout() {
   return (
     <>
-     <Navbar />
-      <Outlet />
-      <Footer/>
+      <Navbar />
+      <main className="site-content">
+        <Outlet />
+      </main>
+      <Footer />
     </>
   );
 };

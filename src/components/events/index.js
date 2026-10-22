@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { eventsCRUD } from "../../actions/events";
+import { useLanguage } from "../../shared/language";
 
 export const Events = () => {
+    const { language, t } = useLanguage();
     const [open, setOpen] = useState(false);
     const [index, setIndex] = useState(0);
     const [data, setData] = useState([]);
@@ -59,14 +61,19 @@ export const Events = () => {
         return `${base}${event_img.startsWith("/") ? "" : "/"}${event_img}`;
     };
 
+    const capitalizeFirstLetter = (text) =>
+        text?.replace(/^(\s*)(\p{L})/u, (_, whitespace, letter) =>
+            `${whitespace}${letter.toLocaleUpperCase()}`
+        ) || "";
+
     return (
         <>
             <section className="ftco-section">
                 <div className="container">
                     <div className="row justify-content-center pb-5 mb-3">
                         <div className="col-md-7 heading-section text-center ftco-animate">
-                            <h2>Latest events from our organization</h2>
-                            <span className="subheading">News &amp; Events</span>
+                            <h2>{t("Latest events from our organization")}</h2>
+                            <span className="subheading">{t("News & Events")}</span>
                         </div>
                     </div>
 
@@ -75,20 +82,21 @@ export const Events = () => {
 
                         <div className="row">
                             {loading ? (
-                                <div className="col-12"><p>Loading events...</p></div>
+                                <div className="col-12"><p>{t("Loading events...")}</p></div>
                             ) : error ? (
-                                <div className="col-12"><p role="alert">Could not load events: {error}</p></div>
+                                <div className="col-12"><p role="alert">{error === "Unable to load events." ? t(error) : `${t("Could not load events: ")}${error}`}</p></div>
                             ) : data.length > 0 ? (
                                 data.map((row, index) => (
                                     <div
                                         className="col-md-4 d-flex"
                                         key={row.id || index}
                                     >
-                                        <div className="blog-entry align-self-stretch">
+                                        <div className="blog-entry event-card align-self-stretch">
 
                                             {/* Event Image */}
                                             <Link
-                                                to={`/#/${row.id}`}
+                                                to={`/detail-event/${row.id}`}
+                                                state={{ event: row }}
                                                 className="block-20 rounded"
                                                 style={{
                                                     backgroundImage: resolveImageSrc(row.event_img)
@@ -109,14 +117,14 @@ export const Events = () => {
                                                         <Link to="#">
                                                             {row.recorded_at
                                                                 ? new Date(row.recorded_at).toLocaleDateString(
-                                                                    "en-GB",
+                                                                    language === "sw" ? "sw-TZ" : "en-GB",
                                                                     {
                                                                         day: "2-digit",
                                                                         month: "long",
                                                                         year: "numeric",
                                                                     }
                                                                 )
-                                                                : "No date"}
+                                                                : t("No date")}
                                                         </Link>
                                                     </div>
 
@@ -126,14 +134,14 @@ export const Events = () => {
                                                             {row.recorded_by
                                                                 ? `${row.recorded_by.first_name || ""} ${row.recorded_by.last_name || ""
                                                                 }`
-                                                                : "Admin"}
+                                                                : t("Admin")}
                                                         </Link>
                                                     </div>
 
                                                     {/* Category */}
                                                     <div>
                                                         <Link to="#">
-                                                            {row.category?.name || "No category"}
+                                                            {row.category?.name || t("No category")}
                                                         </Link>
                                                     </div>
 
@@ -141,8 +149,8 @@ export const Events = () => {
 
                                                 {/* Event Name */}
                                                 <h3 className="heading">
-                                                    <Link to={`/#/${row.id}`}>
-                                                        {row.name}
+                                                    <Link to={`/detail-event/${row.id}`} state={{ event: row }}>
+                                                        {capitalizeFirstLetter(row.name)}
                                                     </Link>
                                                 </h3>
 
@@ -157,7 +165,7 @@ export const Events = () => {
                                 ))
                             ) : (
                                 <div className="col-12">
-                                    <p>No events found.</p>
+                                    <p>{t("No events found.")}</p>
                                 </div>
                             )}
                         </div>
