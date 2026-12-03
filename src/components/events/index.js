@@ -77,21 +77,18 @@ export const Events = () => {
                         </div>
                     </div>
 
-                    <div className="row d-flex">
-
-
-                        <div className="row">
-                            {loading ? (
-                                <div className="col-12"><p>{t("Loading events...")}</p></div>
-                            ) : error ? (
-                                <div className="col-12"><p role="alert">{error === "Unable to load events." ? t(error) : `${t("Could not load events: ")}${error}`}</p></div>
-                            ) : data.length > 0 ? (
-                                data.map((row, index) => (
-                                    <div
-                                        className="col-md-4 d-flex"
-                                        key={row.id || index}
-                                    >
-                                        <div className="blog-entry event-card align-self-stretch">
+                    <div className="row justify-content-center">
+                        {loading ? (
+                            <div className="col-12 text-center"><p>{t("Loading events...")}</p></div>
+                        ) : error ? (
+                            <div className="col-12 text-center"><p role="alert">{error === "Unable to load events." ? t(error) : `${t("Could not load events: ")}${error}`}</p></div>
+                        ) : data.length > 0 ? (
+                            data.map((row, index) => (
+                                <div
+                                    className="col-md-4 d-flex"
+                                    key={row.id || index}
+                                >
+                                    <div className="blog-entry event-card align-self-stretch">
 
                                             {/* Event Image */}
                                             <Link
@@ -159,19 +156,16 @@ export const Events = () => {
                                                     {row.description}
                                                 </p>
 
-                                            </div>
                                         </div>
                                     </div>
-                                ))
-                            ) : (
-                                <div className="col-12">
-                                    <p>{t("No events found.")}</p>
                                 </div>
-                            )}
-                        </div>
-
-
-
+                            ))
+                        ) : (
+                            <div className="col-12 text-center">
+                                <p>{t("No events found.")}</p>
+                            </div>
+                        )}
+                    </div>
 
                         {/* <div className="col-md-4 d-flex ftco-animate">
                             <div className="blog-entry align-self-stretch">
@@ -201,7 +195,6 @@ export const Events = () => {
                                 </div>
                             </div>
                         </div> */}
-                    </div>
                 </div>
             </section>
         </>

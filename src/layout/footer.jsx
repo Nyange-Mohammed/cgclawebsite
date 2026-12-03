@@ -27,7 +27,7 @@ export const Footer = () => {
                     <div className="site-footer-brand">
                         <div className="site-footer-logo-wrap">
                             <img
-                                src="/assets/images/logo/logo2.jpeg"
+                                src="/assets/images/logo/logo3.jpeg"
                                 alt={t("Chief Government Chemist Laboratory Agency")}
                             />
                         </div>
@@ -146,7 +146,7 @@ export const Footer = () => {
                         onClick={() => setChatOpen((open) => !open)}
                         aria-expanded={chatOpen}
                     >
-                        <img src="/assets/images/logo/logo2.jpeg" alt="" />
+                        <img src="/assets/images/logo/logo3.jpeg" alt="" />
                         <span>
                             <strong>CGCLA</strong>
                             {t("Ask me")}

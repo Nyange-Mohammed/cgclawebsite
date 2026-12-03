@@ -18,12 +18,17 @@ export const Navbar = () => {
                         </div>
 
                         <div className="col d-flex justify-content-end">
-                            <div className="social-media">
-                                <p className="mb-0 d-flex">
-                                    <Link to="#" className="d-flex align-items-center justify-content-center"><span className="fa fa-facebook fa-brands fa-facebook-f"><i className="sr-only">Facebook</i></span></Link>
-                                    <Link to="#" className="d-flex align-items-center justify-content-center"><span className="fa fa-twitter fa-brands fa-twitter"><i className="sr-only">Twitter</i></span></Link>
-                                    <Link to="#" className="d-flex align-items-center justify-content-center"><span className="fa fa-instagram fa-brands fa-instagram"><i className="sr-only">Instagram</i></span></Link>
-                                    <Link to="#" className="d-flex align-items-center justify-content-center"><span className="fa fa-dribbble fa-brands fa-dribbble"><i className="sr-only">Dribbble</i></span></Link>
+                            <div className="top-links">
+                                <p className="mb-0 d-flex align-items-center">
+                                    <Link to="https://zcmp.cgcla.go.tz/">ZCMP</Link>
+                                    <span className="top-link-separator" aria-hidden="true">/</span>
+                                    <Link to="https://mail.cgcla.go.tz/">STAFF MAIL</Link>
+                                    <span className="top-link-separator" aria-hidden="true">/</span>
+                                    <Link to="https://eoffice.goz.go.tz/login">E-OFFICE</Link>
+                                    <span className="top-link-separator" aria-hidden="true">/</span>
+                                    <Link to="https://zgamis.trosmz.go.tz/login">ZGAMIS</Link>
+                                    <span className="top-link-separator" aria-hidden="true">/</span>
+                                    <Link to="https://eprocurement.zppda.go.tz/">EPROZ</Link>
                                 </p>
                             </div>
                         </div>
@@ -41,7 +46,7 @@ export const Navbar = () => {
                         <h1 className="mb-0">CHIEF GOVERNMENT CHEMIST LABORATORY AGENCY</h1>
                     </div>
                     <div className="col-2 cgcla-image text-end">
-                        <img src="/assets/images/logo/logo2.jpeg" alt="CGCLA Logo" className="img-fluid logo-img" width={130} />
+                        <img src="/assets/images/logo/logo3.jpeg" alt="CGCLA Logo" className="img-fluid logo-img" width={130} />
                     </div>
                 </div>
             </div>
@@ -156,7 +161,7 @@ export const Navbar = () => {
                             </li>
 
                             <li className="nav-item">
-                                <Link to="/contact" className="nav-link" onClick={closeMenu}>{t("Contact Us")}</Link>
+                                <Link to="/contact-us" className="nav-link" onClick={closeMenu}>{t("Contact Us")}</Link>
                             </li>
 
                             <li className="nav-item">

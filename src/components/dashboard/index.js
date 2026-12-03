@@ -26,34 +26,34 @@ export const DashboardContent = () => {
 
             <section className="intro py-5 bg-light">
                 <div className="container">
-                    <div className="row">
-                        <div className="col-md-4">
-                            <div className="intro-box w-100 d-flex">
+                    <div className="row justify-content-center">
+                        <div className="col-md-6">
+                            <div className="intro-box intro-box-centered w-100 d-flex flex-column align-items-center justify-content-center text-center">
                                 <div className="icon d-flex align-items-center justify-content-center">
                                     <span className="fa fa-phone"></span>
                                 </div>
-                                <div className="text pl-3">
+                                <div className="text mt-3">
                                     <h4 className="mb-0">{t("Call us: +255-24-2238123,")}<br />{t("Fax +255-24-2233024 ")}</h4>
                                     <span>{t("Address: 146 Bububu Road, 70403 Urban West Maruhubi, Zanzibar P.O. Box 706, Zanzibar, Tanzania")}</span>
                                 </div>
                             </div>
                         </div>
-                        <div className="col-md-4">
-                            <div className="intro-box w-100 d-flex">
+                        <div className="col-md-6">
+                            <div className="intro-box intro-box-centered w-100 d-flex flex-column align-items-center justify-content-center text-center">
                                 <div className="icon d-flex align-items-center justify-content-center">
                                     <span className="fa fa-clock-o"></span>
                                 </div>
-                                <div className="text pl-3">
+                                <div className="text mt-3">
                                     <h4 className="mb-0">{t("Opening Hours")}</h4>
                                     <span>{t("Mon - Friday : 7:30 AM - 15:30 PM / Saturday & Sunday: closed")}</span>
                                 </div>
                             </div>
                         </div>
-                        <div className="col-md-4">
+                        {/* <div className="col-md-4">
                             <div className="intro-box w-100">
                                 <p className="mb-0"><Link to="#" className="btn btn-primary">{t("Make an Appointment")}</Link></p>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </section>

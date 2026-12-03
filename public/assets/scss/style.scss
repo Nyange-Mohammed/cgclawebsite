@@ -70,25 +70,27 @@ h1, h2, h3, h4, h5,
 		}
 	}
 }
-.social-media{
+.top-links{
 	display: inline-block;
 	p{
+		min-height: 34px;
+		flex-wrap: wrap;
+		justify-content: flex-end;
 		a{
-			width: 34px;
-			height: 34px;
-			background: lighten($black,30%);
-			margin-right: 1px;
-			span{
-				color: $white;
-			}
+			color: $white;
+			font-size: 12px;
+			line-height: 34px;
+			text-decoration: none;
 			&:hover{
-				background: $primary;
-				border-color: $primary;
-				span{
-					color: $white;
-				}
+				color: $primary;
 			}
 		}
+	}
+	.top-link-separator{
+		margin: 0 6px;
+		color: $white;
+		font-size: 12px;
+		line-height: 34px;
 	}
 }
 

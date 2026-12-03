@@ -8029,20 +8029,24 @@ h1, h2, h3, h4, h5,
     color: #fff;
     font-size: 12px; }
 
-.social-media {
+.top-links {
   display: inline-block; }
-  .social-media p a {
-    width: 34px;
-    height: 34px;
-    background: #1e293b;
-    margin-right: 1px; }
-    .social-media p a span {
-      color: #fff; }
-    .social-media p a:hover {
-      background: #2563eb;
-      border-color: #2563eb; }
-      .social-media p a:hover span {
-        color: #fff; }
+  .top-links p {
+    min-height: 34px;
+    flex-wrap: wrap;
+    justify-content: flex-end; }
+  .top-links p a {
+    color: #fff;
+    font-size: 12px;
+    line-height: 34px;
+    text-decoration: none; }
+    .top-links p a:hover {
+      color: #c5cf31; }
+  .top-links .top-link-separator {
+    margin: 0 6px;
+    color: #fff;
+    font-size: 12px;
+    line-height: 34px; }
 
 .ftco-navbar-light {
   background: #1e40af !important;
